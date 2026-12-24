@@ -99,8 +99,9 @@ proc readBook*(r: var BitReader, budget: var int): Book {.measure.} =
     result.delta = r.unpackFloat()
     let bits = r.read(4) + 1
     result.cumulative = r.flag()
-    let count = if result.lookup == 1: quantCount(result.entries, result.dimension)
-                else: int64(result.entries) * result.dimension
+    let count = if result.lookup == 1:
+                  int64(quantCount(result.entries, result.dimension))
+                else: int64(result.entries) * int64(result.dimension)
     if count > budget:
       invalid("Oversized Vorbis vector lookup.")
     budget -= int(count)

@@ -13,12 +13,10 @@
 
 ## About
 
-The goal is to reimplement Ogg, Vorbis audio, and Theora video in Nim.
+Ogg demuxing, Vorbis audio and Theora video decoding, implemented in Nim.
 
-The first milestone establishes a working reference implementation. It bundles
-Xiph's C libraries, wraps them in a small Nim API, and checks their output against
-a tiny synthetic corpus decoded independently by FFmpeg. The native Nim codec
-implementation is still ahead.
+The public API uses only the Nim decoders. Xiph's C libraries are bundled with
+the tests as an independent reference and are not part of the library.
 
 > **AI disclaimer: Much of this library was AI generated.**
 
@@ -74,8 +72,8 @@ floor 0, nonzero stream offsets, and unusual Theora headers need more fixtures.
 
 ## Development
 
-Nim 2.0 or newer and its C compiler are required. The vendored sources compile
-with Nim. No codec DLLs, system codec packages, or FFmpeg installation are needed
+Nim 2.0 or newer and its C compiler are required. The test suite compiles the
+vendored reference sources. No codec DLLs, system codec packages, or FFmpeg installation are needed
 to use the library or run its tests.
 
 ```sh
